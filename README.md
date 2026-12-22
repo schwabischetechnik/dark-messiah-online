@@ -11,7 +11,7 @@
 
 Two players, one campaign. Can both players pick up tomorrow with their own equipment, abilities and progress? We're building a Linux launcher, a private relay and a shared save archive to test that idea in *Dark Messiah of Might and Magic*. The existing [wiltOS mods](CREDITS.md) provide the co-op gameplay.
 
-> **Can we play yet?** No complete two-player session has been verified. This is an experimental source build. Try the [Windows guest installer alpha](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.1) for the network test. There is no hosted game service. Back up your game and saves before testing.
+> **Can we play yet?** No complete two-player session has been verified. This is an experimental source build. Try the [Windows guest installer alpha](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.2) for the network test. There is no hosted game service. Back up your game and saves before testing.
 
 ## Choose a starting point
 

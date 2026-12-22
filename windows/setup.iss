@@ -1,7 +1,7 @@
 [Setup]
 AppId=DarkMessiahOnlineGuest
 AppName=Dark Messiah Online
-AppVersion=0.3.0-alpha.1
+AppVersion=0.3.0-alpha.2
 AppPublisher=Dark Messiah Online contributors
 AppPublisherURL=https://github.com/schwabischetechnik/dark-messiah-online
 DefaultDirName={localappdata}\Programs\DarkMessiahOnline
@@ -38,4 +38,8 @@ Root: HKCU; Subkey: "Software\Classes\DMOnline.Invite"; ValueType: string; Value
 Root: HKCU; Subkey: "Software\Classes\DMOnline.Invite\shell\open\command"; ValueType: string; ValueData: """{app}\DMOnline.exe"" ""%1"""
 
 [Run]
-Filename: "{app}\DMOnline.exe"; Description: "Gastassistent starten"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\DMOnline.exe"; Parameters: "--from-setup ""{src}"""; Description: "Jetzt gemeinsam mit dem Assistenten einrichten"; Flags: postinstall nowait skipifsilent
+
+[Messages]
+de.FinishedHeadingLabel=Bereit für deine Einladung
+de.FinishedLabel=Klicke auf „Fertigstellen“. Der Assistent führt dich durch die Verbindung und die Spielvorbereitung. Halte die persönliche Einladung deines Mitspielers bereit. Du kannst sie auch später öffnen.

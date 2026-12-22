@@ -18,6 +18,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python tools/guest-smoke.py
+      - run: python -B windows/test_guide.py -v
       - run: python -B windows/test_guest.py -v
         env:
           DMO_TEST_ARCHIVES: verified-download

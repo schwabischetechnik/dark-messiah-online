@@ -8,7 +8,7 @@ After creating the WireGuard and TLS pairs in [the host guide](../QUICKSTART.md)
 
 ## Build and verification
 
-On a disposable Windows x64 runner with Python 3.13, OpenSSL 3 and Inno Setup 6 installed, run `python windows/test_guest.py -v` and `./windows/build.ps1`. The latter installs packaging dependencies, builds, silently installs, runs the actual GUI smoke test and uninstalls. Do not use the build script on your gaming PC. GitHub Actions also fetches the three immutable upstream revisions listed in guest.py for a synthetic copy test. It never starts their binaries.
+On a disposable Windows x64 runner with Python 3.13, OpenSSL 3 and Inno Setup 6 installed, run `python windows/test_guide.py -v`, `python windows/test_guest.py -v` and `./windows/build.ps1`. The latter installs packaging dependencies, builds, silently installs, runs the actual GUI smoke test and uninstalls. Do not use the build script on your gaming PC. GitHub Actions also fetches the three immutable upstream revisions listed in guest.py for a synthetic copy test. It never starts their binaries.
 
 The assistant validates whole-archive hashes before extraction and checks launcher and mod binaries and both mod versions after extraction. An upstream repack may require renewed review even at the same commit. Never bypass these checks.
 
