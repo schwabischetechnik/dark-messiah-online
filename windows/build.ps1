@@ -4,6 +4,8 @@ python -m pip install pyinstaller==6.22.3
 if ($LASTEXITCODE) { throw 'PyInstaller installation failed' }
 python -m PyInstaller --clean --noconfirm --onedir --windowed --name DMOnline --paths werkzeuge --icon windows/crest.ico --add-data "windows/header.png:." --add-data "windows/crest.ico:." windows/app.py
 if ($LASTEXITCODE) { throw 'Packaging failed' }
+$pythonRoot = python -c "import sys; print(sys.base_prefix)"
+Copy-Item "$pythonRoot/LICENSE.txt" 'dist/DMOnline/PYTHON-LICENSE.txt'
 $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 if (!(Test-Path $compiler)) {
     choco install innosetup -y --no-progress

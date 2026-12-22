@@ -76,10 +76,10 @@ class Assistant:
             for label, fn in items:
                 b = tk.Button(row, text=label, command=fn, bg=PANEL, fg=GOLD,
                               activebackground=GOLD, activeforeground=DARK, bd=0, padx=4,
-                              pady=7, font=('Segoe UI', 10), width=20, cursor='hand2')
+                              pady=5, font=('Segoe UI', 10), width=20, cursor='hand2')
                 b.pack(side='left', padx=2, expand=True, fill='x')
                 self.buttons.append(b)
-        self.log = tk.Text(panel, bg='#070d0e', fg='#c5d5d0', wrap='word', height=6,
+        self.log = tk.Text(panel, bg='#070d0e', fg='#c5d5d0', wrap='word', height=5,
                            font=('Segoe UI', 10), width=70, padx=10, pady=6, bd=0, state='disabled')
         self.log.pack(fill='x', pady=(12, 4))
         tk.Button(panel, text='Anleitung und Hilfe ↗', bg=DARK, fg=GOLD, bd=0,
@@ -95,6 +95,8 @@ class Assistant:
 
     def say(self, text):
         self.log.config(state='normal')
+        if int(self.log.index('end-1c').split('.')[0]) > 200:
+            self.log.delete('1.0', '51.0')
         self.log.insert('end', str(text).strip() + '\n')
         self.log.see('end')
         self.log.config(state='disabled')
@@ -213,16 +215,18 @@ class Assistant:
             return
 
         def run():
+            confirmed = False
             while not self.stop.is_set():
                 try:
                     with contextlib.redirect_stdout(io.StringIO()) as out:
                         duosync.pull(ACCESS, True)
                     if out.getvalue():
                         self.events.put(out.getvalue())
-                    elif not hasattr(self, 'confirmed'):
+                    elif not confirmed:
                         self.events.put('Spielhost erreichbar. Archiv abgeglichen.')
-                    self.confirmed = True
+                    confirmed = True
                 except duosync.ERRORS as error:
+                    confirmed = False
                     self.events.put('Abgleich ausstehend · ' + str(error))
                 self.stop.wait(5)
             return 'Abgleich beendet.'

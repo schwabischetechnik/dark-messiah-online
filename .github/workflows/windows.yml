@@ -18,6 +18,9 @@ jobs:
         with:
           python-version: '3.13'
       - run: python tools/guest-smoke.py
+      - run: python -B windows/test_guest.py -v
+        env:
+          DMO_TEST_ARCHIVES: verified-download
       - run: ./windows/build.ps1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
