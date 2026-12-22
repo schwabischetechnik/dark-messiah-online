@@ -1,0 +1,31 @@
+name: "Playtest · Testbericht"
+description: "Record a simulation or live session."
+labels: ["testing"]
+body:
+  - type: markdown
+    attributes:
+      value: "English or German. Never attach credentials, ZIPs, saves, private addresses or raw logs. Keine privaten Daten hochladen."
+  - type: textarea
+    id: answer-0
+    attributes:
+      label: "Simulation or real game, roles and OS"
+    validations:
+      required: true
+  - type: textarea
+    id: answer-1
+    attributes:
+      label: "Commit, mod and Proton versions"
+    validations:
+      required: true
+  - type: textarea
+    id: answer-2
+    attributes:
+      label: "Test steps, connection type and map"
+    validations:
+      required: true
+  - type: textarea
+    id: answer-3
+    attributes:
+      label: "Results for join, save, restart and restore"
+    validations:
+      required: true

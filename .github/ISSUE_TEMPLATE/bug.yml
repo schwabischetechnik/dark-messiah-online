@@ -1,0 +1,31 @@
+name: "Bug report · Fehler"
+description: "Report reproducible unexpected behavior."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "English or German. Never attach credentials, ZIPs, saves, private addresses or raw logs. Keine privaten Daten hochladen."
+  - type: textarea
+    id: answer-0
+    attributes:
+      label: "Environment and commit"
+    validations:
+      required: true
+  - type: textarea
+    id: answer-1
+    attributes:
+      label: "Steps with dummy data"
+    validations:
+      required: true
+  - type: textarea
+    id: answer-2
+    attributes:
+      label: "Expected behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: answer-3
+    attributes:
+      label: "Observed behavior and redacted error"
+    validations:
+      required: true

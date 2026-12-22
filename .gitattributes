@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+dark-messiah-online text eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.webp binary
+*.jpg binary

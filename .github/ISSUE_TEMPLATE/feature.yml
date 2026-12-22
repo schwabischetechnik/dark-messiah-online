@@ -1,0 +1,25 @@
+name: "Feature request · Vorschlag"
+description: "Suggest a change for players or maintainers."
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "English or German. Never attach credentials, ZIPs, saves, private addresses or raw logs. Keine privaten Daten hochladen."
+  - type: textarea
+    id: answer-0
+    attributes:
+      label: "Who needs this?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer-1
+    attributes:
+      label: "What problem are you solving?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer-2
+    attributes:
+      label: "What outcome could we test?"
+    validations:
+      required: true

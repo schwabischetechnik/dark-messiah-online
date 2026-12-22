@@ -1,52 +1,73 @@
+![Dark Messiah Online · two adventurers overlooking a ruined citadel](docs/assets/brand/banner.jpg)
+
+[Deutsch](README.de.md) · [Project site](https://schwabischetechnik.github.io/dark-messiah-online/) · [Windows guest](WINDOWS.md) · [Linux host](QUICKSTART.md) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/schwabischetechnik/dark-messiah-online/discussions)
+
+[![Checks](https://github.com/schwabischetechnik/dark-messiah-online/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/schwabischetechnik/dark-messiah-online/actions/workflows/checks.yml)
+[![Code license MIT](https://img.shields.io/badge/code-MIT-396458)](LICENSE)
+![Experimental](https://img.shields.io/badge/stage-experimental-985a25)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-345268)
+
 # Dark Messiah Online
 
-**Experimenteller Linux-Launcher für eine Koop-Kampagne zu zweit in Dark Messiah of Might and Magic.** Der Host spielt mit Steam und Proton. Der Gast kann über LAN oder ein eigenes WireGuard-Relay beitreten. Der [Spielstandabgleich](DUO-SYNC.md) archiviert erkannte Zwei-Spieler-Spielstände auf beiden Rechnern.
+Two players, one campaign. Can both players pick up tomorrow with their own equipment, abilities and progress? We're building a Linux launcher, a private relay and a shared save archive to test that idea in *Dark Messiah of Might and Magic*. The existing [wiltOS mods](CREDITS.md) provide the co-op gameplay.
 
-**[Windows-Gast vorbereiten → Schritt-für-Schritt-Anleitung](WINDOWS-GAST.md)**
+> **Can we play yet?** No complete two-player session has been verified. This is an experimental source build. There is no packaged release, hosted game service or native Windows launcher. Back up your game and saves before testing.
 
-> **Entwicklungsstand vom 22.12.2026** · Der Netztest mit zwei Linux-Clients über ein echtes Relay und die Übertragung einer synthetischen SAV sind gelungen. Der Start über Steam mit Mods, der Windows-Beitritt und das gemeinsame Laden einer echten Partie sind noch offen.
+## Choose a starting point
 
-![Entwurf der Startansicht des Launchers](entwurf/bilder/01-start.png)
+| Your role | First step |
+| --- | --- |
+| Windows guest | [Follow the checklist](WINDOWS.md) or [read it in German](WINDOWS-GAST.md). Get a personal guest ZIP directly from your host. |
+| Linux host | [Prepare the test copy](QUICKSTART.md). Each player needs their own game and matching mods. |
+| Relay operator | [Set up a private relay](QUICKSTART.md#relay) or use the [offline network lab](server/README.md). |
+| Developer | [Run the tests without Steam](CONTRIBUTING.md) or [pick a task](https://github.com/schwabischetechnik/dark-messiah-online/issues). |
 
-## Voraussetzungen
+## Launcher tour
 
-Beide Spieler brauchen eine eigene Spielinstallation und die [passenden Mods von wiltOS](PROJEKT.md#technische-grundlage). Das Projekt enthält eigene Werkzeuge und Entwürfe. Spiel, Mods und persönliche Zugänge beschafft jedes Team selbst. Es gibt keinen öffentlichen Spielserver.
+The German interface runs in GTK and WebKitGTK. These captures use the implemented web interface in Chromium with simulated state. Select any picture to enlarge it.
 
-- **Linux-Host** · [Launcher und Abhängigkeiten](LAUNCHER.md) prüfen. Die Werkzeuge erwarten die dort beschriebene Steam-Installation. Die Testkopie passt die Speicherprüfung nur in einer Kopie der unterstützten Engine an. Vor dem Test Spielstände sichern.
-- **Internet** · [Eigenes Relay einrichten](server/README.md#standardvariante-ohne-vorgegebene-schnittstelle), [Zertifikate anlegen](DUO-SYNC.md#einmal-pro-zweierteam) und das persönliche Gastpaket vertraulich übergeben. Jedes Team verwendet eigene Schlüssel.
-- **Ohne Spiel** · Mit Python ab 3.11 und OpenSSL 3 im Projektordner die automatisierten Tests ausführen.
+| Start | Session | Save archive |
+| --- | --- | --- |
+| [![Home screen](docs/assets/screens/start.webp)](docs/assets/screens/start.webp) | [![Host or join](docs/assets/screens/party.webp)](docs/assets/screens/party.webp) | [![Save list](docs/assets/screens/saves.webp)](docs/assets/screens/saves.webp) |
+| Relay | Installation | Preferences |
+| [![Connection test](docs/assets/screens/relay.webp)](docs/assets/screens/relay.webp) | [![Check installation](docs/assets/screens/setup.webp)](docs/assets/screens/setup.webp) | [![Preferences](docs/assets/screens/prefs.webp)](docs/assets/screens/prefs.webp) |
 
-```bash
-python3 -B -m unittest discover -s werkzeuge -p 'test_*.py'
+[Open all seven views](https://schwabischetechnik.github.io/dark-messiah-online/#gallery) · [Original design studies](entwurf/MASKEN.md)
+
+## What works today?
+
+| Component | Evidence | Still to prove |
+| --- | --- | --- |
+| Linux host | Launcher navigation, isolated library, Steam sign-in screen | Load a map with both mods via Steam |
+| Relay | Two isolated Linux clients, real IPv6 and IPv4 endpoints, UDP echo and filtered control port | Connect a Windows PC from a separate network |
+| Save archive | Synthetic two-slot save transferred byte for byte with mutual TLS | Capture a live save and restore both players |
+| Windows guest | Guest scripts and an automated filesystem check | Live tunnel, game join and resume |
+
+## How a session works
+
+```mermaid
+flowchart LR
+  H["Linux host · game + save"] <-->|WireGuard| R["Your relay"]
+  R <-->|WireGuard| G["Windows guest"]
+  H -.->|Direct LAN option| G
 ```
 
-Für den Windows-Gast zuerst den [Netztest](server/README.md#aktive-vm-und-echter-relaytest) und anschließend den [isolierten Start mit Relay](STEAM-TEST.md#internetpartie-mit-windows-gast) verwenden.
+The host runs the game. A relay forwards traffic between two peers and can see the game packets. Save transfers have an additional end-to-end TLS layer. No save archive is stored on the relay.
 
-## Auf dem eingerichteten Rechner starten
+```mermaid
+flowchart LR
+  A[New save] --> B{Slots 1 and 2?}
+  B -->|Yes| C[Host archive]
+  B -->|No| D[Skip]
+  C -->|Guest requests missing versions| E[Verify digest]
+  E --> F[Guest archive]
+  F --> G[Confirm receipt]
+```
 
-1. Im Anwendungsmenü **Dark Messiah Online** wählen oder im Projektordner `./dark-messiah-online` ausführen.
-2. Unter **Einrichtung** die Installation und die Testkopie prüfen. Für den ersten Versuch unter **Verbindung** die Option **LAN** wählen.
-3. Der Host wählt **Neue Kampagne**, der Gast **Beitreten**. Im LAN braucht der Gast die lokale IPv4-Adresse des Hosts. Für diesen Test ist kein Internetserver erforderlich.
+The host remains responsible for loading a save. Roles stay fixed. A matching file digest proves the transfer only. [Test criteria and milestones](ROADMAP.md)
 
-**Nächster Test** ist die [Speicherprobe mit zwei echten Spielclients](DUO-TEST.md). Die Oberfläche, die isolierten Speicherprüfungen und der UDP-Test im Labor liefen erfolgreich. Ob nach dem Neustart beide Spieler ihre eigenen Figuren samt Inventar wiederbekommen, ist offen.
+## Help and ownership
 
-Für den [Gast ohne Monitor](DUO-TEST.md#ohne-monitor) stehen getrennte Grafik- und Mod-Fenstertests bereit. Die [Duo-Probe](DUO-TEST.md#im-spiel) vergibt pro Versuch einen neuen Namen, prüft die SAV, sichert sie und vergleicht die Beobachtungen beider Spieler.
+[FAQ and recovery](SUPPORT.md) · [Report a vulnerability privately](SECURITY.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits and third-party rights](CREDITS.md)
 
-Der [lokale Paralleltest](DUO-TEST.md#paralleltest-mit-einer-installation) erreicht zwei gleichzeitige Mod-Fenster. Der direkte Spielstart scheitert an der Steam-Schnittstelle. Der [getrennte Steam-Client](STEAM-TEST.md) erreicht die persönliche Anmeldung. Der Spielstart aus dieser Sitzung steht aus.
-
-## Wo steht was?
-
-| Thema | Dokument |
-| --- | --- |
-| Bedienung, Voraussetzungen und Prüfungen | [Launcher](LAUNCHER.md) |
-| Spielstand schreiben, laden und vergleichen | [LAN-Test](DUO-TEST.md) |
-| Gemeinsame Sicherungen und Windows-Gast | [Abgleich](DUO-SYNC.md) |
-| Privates Relay, IPv6 und IPv4 | [Server und Testnetz](server/README.md) |
-| Ziele, Versionsstand und Grenzen | [Projektplan](PROJEKT.md) |
-| Ursprüngliche Gestaltung | [Masken](entwurf/MASKEN.md) und [Galerie](entwurf/index.html) |
-
-## Was lokal bleibt
-
-Das Repository enthält weder Spiel noch Mods, Proton-Profil, persönliche Schlüssel oder Spielstände. Die Testkopie und Sicherungen unter `privat/` liegen außerhalb von Git. Vor einem Rechnerwechsel die eigenen Daten separat sichern. Der Launcher braucht die Bilder aus `entwurf/bilder/`.
-
-Die Einrichtung auf einem frischen Rechner, die Windows-Version und die Internetpartie sind noch offen.
+Independent fan project. Original code and documentation use the [MIT license](LICENSE). Game assets, mods, private credentials and saves are not distributed here.
