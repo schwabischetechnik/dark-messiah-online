@@ -1,0 +1,15 @@
+table inet dmduo {
+    chain input {
+        type filter hook input priority -10; policy accept;
+        iifname "dmduo" counter drop
+    }
+    chain forward {
+        type filter hook forward priority -10; policy accept;
+        iifname "dmduo" oifname "dmduo" ip saddr 10.77.42.3 ip daddr 10.77.42.2 udp dport 27015 counter accept
+        iifname "dmduo" oifname "dmduo" ip saddr 10.77.42.2 ip daddr 10.77.42.3 udp sport 27015 ct state established counter accept
+        iifname "dmduo" oifname "dmduo" ip saddr 10.77.42.3 ip daddr 10.77.42.2 tcp dport 27017 counter accept
+        iifname "dmduo" oifname "dmduo" ip saddr 10.77.42.2 ip daddr 10.77.42.3 tcp sport 27017 ct state established counter accept
+        iifname "dmduo" counter drop
+        oifname "dmduo" counter drop
+    }
+}

@@ -1,0 +1,17 @@
+/privat/
+/ghidra/
+*.exe
+*.dll
+steam.inf
+*.sav
+*.mdmp
+__pycache__/
+*.conf
+*.key
+*.pem
+*.zip
+*.log
+.env
+.env.*
+*.pfx
+*.p12

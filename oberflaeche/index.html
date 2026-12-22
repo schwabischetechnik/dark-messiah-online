@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Messiah Online</title>
+<link rel="stylesheet" href="stil.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<aside>
+<div class="brand">Dark<br>Messiah<div><i></i>Online<i></i></div><img src="stern.svg" alt=""></div>
+<nav aria-label="Hauptmenü"></nav>
+<button class="nav end" data-act="quit"><svg viewBox="0 0 24 24"><path d="M12 2V12 M6 5a9 9 0 1 0 12 0"/></svg>Beenden</button>
+</aside>
+<main id="view" tabindex="-1"></main>
+<div class="chrome"><button data-act="minimize" title="Minimieren" aria-label="Minimieren">−</button><button data-act="maximize" title="Fenstergröße ändern" aria-label="Fenstergröße ändern">□</button><button data-act="quit" title="Schließen" aria-label="Schließen">×</button></div>
+<div class="grip" aria-hidden="true"></div>
+<div id="toast" role="status" hidden></div>
+<div id="wait" role="status" hidden><img src="stern.svg" alt=""><span></span></div>
+<dialog aria-labelledby="modalHeading"></dialog>
+</body></html>
