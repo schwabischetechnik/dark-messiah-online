@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Messiah Online · Two-player co-op project</title>
+<meta name="description" content="A Linux launcher, a private relay and shared save archives for two adventurers in Dark Messiah of Might and Magic.">
+<meta property="og:title" content="Dark Messiah Online">
+<meta property="og:description" content="A Linux launcher, a private relay and shared save archives for two adventurers in Dark Messiah of Might and Magic.">
+<meta property="og:image" content="https://schwabischetechnik.github.io/dark-messiah-online/assets/brand/social.jpg">
+<meta property="og:url" content="https://schwabischetechnik.github.io/dark-messiah-online/index.html">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="de" href="de.html">
+<link rel="icon" href="assets/brand/crest.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a href="#top"><img src="assets/brand/crest.svg" alt="">Dark Messiah Online</a>
+<a class="optional" href="#guides">Guides</a>
+<a class="optional" href="#gallery">Launcher</a>
+<a class="optional" href="#progress">Progress</a>
+<a href="https://github.com/schwabischetechnik/dark-messiah-online">GitHub ↗</a>
+<a class="lang" href="de.html" hreflang="de">DE</a>
+</nav></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<div class="kicker">Unofficial co-op project · In development</div>
+<h1>Two players.<br><em>One campaign.</em></h1>
+<p>A Linux launcher, a private relay and shared save archives for two adventurers in Dark Messiah of Might and Magic.</p>
+<div class="actions"><a href="#guides">Prepare a test ↓</a><a href="https://github.com/schwabischetechnik/dark-messiah-online/milestones">Roadmap ↗</a></div>
+</div></section>
+<section class="wrap" id="guides">
+<div class="kicker">Field guide</div>
+<h2>Choose your role</h2>
+<div class="cols"><article><div class="kicker">01</div><h3>Prepare the host</h3><p>Check your Steam installation and mods. Learn how to isolate the Linux test copy before launching.</p><a href="https://github.com/schwabischetechnik/dark-messiah-online/blob/main/QUICKSTART.md">Linux guide →</a></article><article><div class="kicker">02</div><h3>Join from Windows</h3><p>Install WireGuard and Python. Wait for your host before testing the private connection.</p><a href="https://github.com/schwabischetechnik/dark-messiah-online/blob/main/WINDOWS.md">Guest checklist →</a></article><article><div class="kicker">03</div><h3>Run your relay</h3><p>Connect two peers through your own server. Campaign saves stay on the players’ computers.</p><a href="https://github.com/schwabischetechnik/dark-messiah-online/blob/main/QUICKSTART.md#relay">Relay guide →</a></article></div>
+</section>
+<section class="wrap" id="gallery">
+<div class="kicker">Inside the launcher</div>
+<h2>From setup to savegames</h2>
+<p>The actual German interface rendered in Chromium with sample data. Select a view or open the image at full size.</p>
+<div class="tabs"><button data-screen="start" data-alt="Launcher · Home" aria-pressed="true">Home</button><button data-screen="party" data-alt="Launcher · Party" aria-pressed="false">Party</button><button data-screen="saves" data-alt="Launcher · Saves" aria-pressed="false">Saves</button><button data-screen="network" data-alt="Launcher · LAN" aria-pressed="false">LAN</button><button data-screen="relay" data-alt="Launcher · Relay" aria-pressed="false">Relay</button><button data-screen="setup" data-alt="Launcher · Setup" aria-pressed="false">Setup</button><button data-screen="prefs" data-alt="Launcher · Settings" aria-pressed="false">Settings</button></div>
+<a href="assets/screens/start.webp"><img id="shot" width="1440" height="810" src="assets/screens/start.webp" alt="Launcher · Home"></a>
+</section>
+<section class="wrap split" id="progress"><div>
+<div class="kicker">Experimental build</div>
+<h2>Can we play yet?</h2>
+<p>A full co-op session is still unverified. Help us test the next milestone.</p>
+<a href="https://github.com/schwabischetechnik/dark-messiah-online/issues">See open tests →</a></div>
+<div><details open><summary>Verified in tests</summary><p>Two isolated Linux clients exchanged UDP packets and a synthetic save through a real relay. The guest copy matched byte for byte.</p></details><details ><summary>Next · First session</summary><p>We still need to load a map with both mods, join from Windows and verify that both characters survive a restart.</p></details><details ><summary>What do I need?</summary><p>Each player needs the single-player game and matching wiltOS mods. There is no public relay or packaged installer. Back up your saves before testing.</p></details></div></section>
+</main>
+<footer class="wrap"><span>Independent fan project · Code under MIT</span>
+<a href="https://github.com/schwabischetechnik/dark-messiah-online/blob/main/README.md">Documentation</a>
+<a href="https://github.com/schwabischetechnik/dark-messiah-online/blob/main/CREDITS.md">Credits</a>
+<a href="https://github.com/schwabischetechnik/dark-messiah-online/discussions">Discuss</a>
+</footer></body></html>

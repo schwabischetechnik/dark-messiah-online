@@ -15,3 +15,7 @@ __pycache__/
 .env.*
 *.pfx
 *.p12
+
+node_modules/
+playwright-report/
+test-results/

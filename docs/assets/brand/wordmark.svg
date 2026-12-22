@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 166" role="img" aria-label="Dark Messiah Online">
+ <g text-anchor="middle" font-family="Georgia, 'Liberation Serif', serif">
+ <text x="340" y="87" fill="#fff1d2" font-size="84" textLength="658" lengthAdjust="spacingAndGlyphs">DARK MESSIAH</text>
+ <text x="349" y="146" fill="#f3c678" font-size="34" letter-spacing="18">ONLINE</text></g>
+ <path d="M38 135h131m342 0h131" stroke="#cb9854" stroke-width="2"/>
+ <path fill="#f3c678" d="m175 135 7-5 7 5-7 5zm316 0 7-5 7 5-7 5z"/>
+</svg>

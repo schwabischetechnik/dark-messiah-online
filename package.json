@@ -1,0 +1,11 @@
+{
+  "name": "dark-messiah-online-checks",
+  "private": true,
+  "scripts": {
+    "test": "node werkzeuge/fenstertest.cjs",
+    "test:site": "node tools/site-test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

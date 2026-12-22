@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Messiah Online · Koop-Projekt für zwei</title>
+<meta name="description" content="Ein Linux-Launcher, ein privates Relay und gemeinsame Spielstandarchive für zwei Abenteurer in Dark Messiah of Might and Magic.">
+<meta property="og:title" content="Dark Messiah Online">
+<meta property="og:description" content="Ein Linux-Launcher, ein privates Relay und gemeinsame Spielstandarchive für zwei Abenteurer in Dark Messiah of Might and Magic.">
+<meta property="og:image" content="https://schwabischetechnik.github.io/dark-messiah-online/assets/brand/social.jpg">
+<meta property="og:url" content="https://schwabischetechnik.github.io/dark-messiah-online/de.html">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="de" href="de.html">
+<link rel="icon" href="assets/brand/crest.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a href="#top"><img src="assets/brand/crest.svg" alt="">Dark Messiah Online</a>
+<a class="optional" href="#guides">Anleitungen</a>
+<a class="optional" href="#gallery">Launcher</a>
+<a class="optional" href="#progress">Stand</a>
+<a href="https://github.com/schwabischetechnik/dark-messiah-online">GitHub ↗</a>
+<a class="lang" href="index.html" hreflang="en">EN</a>
+</nav></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<div class="kicker">Inoffizielles Koop-Projekt · In Entwicklung</div>
+<h1>Zwei Spieler.<br><em>Eine Kampagne.</em></h1>
+<p>Ein Linux-Launcher, ein privates Relay und gemeinsame Spielstandarchive für zwei Abenteurer in Dark Messiah of Might and Magic.</p>
+<div class="actions"><a href="#guides">Test vorbereiten ↓</a><a href="https://github.com/schwabischetechnik/dark-messiah-online/milestones">Roadmap ↗</a></div>
+</div></section>
+<section class="wrap" id="guides">
+<div class="kicker">Handbuch</div>
+<h2>Wähle deine Rolle</h2>
+<div class="cols"><article><div class="kicker">01</div><h3>Host vorbereiten</h3><p>Prüfe Steam und Mods und richte die getrennte Testkopie auf deinem Linux-Rechner ein.</p><a href="https://github.com/schwabischetechnik/dark-messiah-online/blob/main/STEAM-TEST.md">Linux-Anleitung →</a></article><article><div class="kicker">02</div><h3>Mit Windows beitreten</h3><p>Installiere WireGuard und Python. Starte den Verbindungstest nach Absprache mit dem Host.</p><a href="https://github.com/schwabischetechnik/dark-messiah-online/blob/main/WINDOWS-GAST.md">Gast-Checkliste →</a></article><article><div class="kicker">03</div><h3>Relay betreiben</h3><p>Verbinde beide Rechner über euren eigenen Server. Die Spielstände bleiben bei den Spielern.</p><a href="https://github.com/schwabischetechnik/dark-messiah-online/blob/main/server/README.md">Relay-Anleitung →</a></article></div>
+</section>
+<section class="wrap" id="gallery">
+<div class="kicker">Einblick in den Launcher</div>
+<h2>Von der Einrichtung zum Spielstand</h2>
+<p>Die Oberfläche in Chromium mit Beispieldaten. Wähle eine Ansicht oder öffne das Bild in voller Größe.</p>
+<div class="tabs"><button data-screen="start" data-alt="Launcher · Start" aria-pressed="true">Start</button><button data-screen="party" data-alt="Launcher · Partie" aria-pressed="false">Partie</button><button data-screen="saves" data-alt="Launcher · Spielstände" aria-pressed="false">Spielstände</button><button data-screen="network" data-alt="Launcher · LAN" aria-pressed="false">LAN</button><button data-screen="relay" data-alt="Launcher · Relay" aria-pressed="false">Relay</button><button data-screen="setup" data-alt="Launcher · Einrichtung" aria-pressed="false">Einrichtung</button><button data-screen="prefs" data-alt="Launcher · Einstellungen" aria-pressed="false">Einstellungen</button></div>
+<a href="assets/screens/start.webp"><img id="shot" width="1440" height="810" src="assets/screens/start.webp" alt="Launcher · Start"></a>
+</section>
+<section class="wrap split" id="progress"><div>
+<div class="kicker">Experimenteller Stand</div>
+<h2>Können wir schon spielen?</h2>
+<p>Die erste gemeinsame Partie steht noch aus. Hilf uns beim Test des nächsten Meilensteins.</p>
+<a href="https://github.com/schwabischetechnik/dark-messiah-online/issues">Offene Tests ansehen →</a></div>
+<div><details open><summary>Erfolgreich geprüft</summary><p>Zwei isolierte Linux-Clients tauschten UDP-Pakete und einen synthetischen Spielstand über ein echtes Relay aus. Die Kopie war bytegleich.</p></details><details ><summary>Als Nächstes · Erste Partie</summary><p>Wir müssen noch eine Karte mit beiden Mods laden, mit Windows beitreten und beide Figuren nach einem Neustart überprüfen.</p></details><details ><summary>Was brauche ich?</summary><p>Beide brauchen das Einzelspielerspiel und passende wiltOS-Mods. Es gibt keinen öffentlichen Server und kein fertiges Installationspaket. Sichere vor dem Test deine Spielstände.</p></details></div></section>
+</main>
+<footer class="wrap"><span>Unabhängiges Fanprojekt · Code unter MIT</span>
+<a href="https://github.com/schwabischetechnik/dark-messiah-online/blob/main/README.de.md">Dokumentation</a>
+<a href="https://github.com/schwabischetechnik/dark-messiah-online/blob/main/CREDITS.md">Credits</a>
+<a href="https://github.com/schwabischetechnik/dark-messiah-online/discussions">Diskussion</a>
+</footer></body></html>

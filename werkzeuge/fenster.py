@@ -91,7 +91,7 @@ class Desktop:
         self.smoke = smoke
         self.busy = False
         self.window = win = Gtk.Window(title="Dark Messiah Online")
-        win.set_icon_from_file(str(UI / "stern.svg"))
+        win.set_icon_from_file(str(UI.parent / "docs/assets/brand/icon.png"))
         win.set_decorated(False)
         win.set_size_request(900, 570)
         display = Gdk.Display.get_default()
