@@ -9,7 +9,7 @@
 
 Heute zu zweit losspielen und morgen mit beiden Figuren samt Ausrüstung weitermachen. Das ist unser Ziel für *Dark Messiah of Might and Magic*. Die [wiltOS-Mods](CREDITS.md) ermöglichen Koop. Wir entwickeln den Linux-Launcher, die private Netzwerkverbindung und die Sicherung gemeinsamer Spielstände.
 
-> **Experimenteller Stand.** Eine echte Zweierpartie und die Wiederaufnahme sind noch offen. Der [Gastassistent für Windows](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.1) ist als Alpha verfügbar. Es gibt keinen öffentlichen Spielserver. Vor Tests Spiel und Spielstände sichern.
+> **Experimenteller Stand.** Eine echte Zweierpartie und die Wiederaufnahme sind noch offen. Der [Gastassistent für Windows](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.2) ist als Alpha verfügbar. Es gibt keinen öffentlichen Spielserver. Vor Tests Spiel und Spielstände sichern.
 
 ## Welchen Einstieg brauchst du?
 

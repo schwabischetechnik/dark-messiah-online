@@ -2,22 +2,26 @@
 
 [Deutsch](WINDOWS-GAST.md) · [Host instructions](QUICKSTART.md) · [Build and data paths](windows/README.md)
 
-**[Download the Windows x64 alpha](https://github.com/schwabischetechnik/dark-messiah-online/releases/download/v0.3.0-alpha.1/Dark-Messiah-Online-Setup.exe)** · [SHA-256 and release notes](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.1)
+**[Download the guided Windows x64 setup](https://github.com/schwabischetechnik/dark-messiah-online/releases/download/v0.3.0-alpha.2/Dark-Messiah-Online-Setup.exe)** · [SHA-256 and release notes](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.2)
 
-The installer is unsigned. Verify its SHA-256 and keep Windows protection enabled. The German assistant includes Python. You can run the network check without Steam.
+Save your private **Dark-Messiah-Einladung.dmo** next to the setup and run the installer. Click **Fertigstellen** to launch the German wizard. It detects existing settings and guides you through WireGuard, the connection test, preparing a separate game copy and joining. You can prepare the game before the host is ready. Python is bundled. Never share the invitation. The experimental installer is unsigned. Verify its checksum and keep Windows protection enabled.
 
-1. Install the app and open **Dark Messiah Online**. Use **Einladung öffnen** to select your personal .dmo invitation or the unextracted guest ZIP. Both contain private keys. Obtain yours directly from your host and never share it.
-2. Select **WireGuard öffnen**. If prompted, install WireGuard from the official website, then click again. Use **Import tunnel from file** and paste the copied profile path. Skip import if dmgast already exists.
-3. When the host starts the network test, activate dmgast and click **Netz testen**. Wait for **Netztest bestanden**. Do not start the archive watcher during this test.
-4. Run your own single-player game once in Steam and close it. Back up your saves. Select **Steam prüfen** or **Ordner wählen**. Click **Mods einrichten** to fetch and verify pinned upstream archives. Allow twice the installed game size plus 512 MiB on the Windows drive for the backup and separate modded copy.
-5. After switching to a live session, select **Abgleich starten** to fetch missing team archives. Keep Steam signed in. Click **Spiel starten**, check Advanced SDK before Co-op, choose **Launch with Mods** and paste `connect 10.77.42.2:27015` in the game console. Stop if Steam switches to the original. Joining and resuming remain experimental.
-6. Confirm the saved filename with the host. Exit the game, choose **Abgleich stoppen** and deactivate dmgast. Uninstalling the app retains private data, backups, the game copy and the WireGuard profile.
+![First screen with a sample invitation](windows/welcome.png)
 
----
+<details>
+<summary>English help for the German wizard</summary>
 
-## Manual alternative without the installer
+- **Einladung übernehmen** accepts a file found beside the setup. **Einladung auswählen** lets you select your personal .dmo or legacy ZIP. Confirm the sender first.
+- **WireGuard herunterladen** opens the official Windows installer download. **WireGuard öffnen** copies the profile path. Import from file with Ctrl+V and Enter. Activate dmgast when the host is ready.
+- **Netz testen** checks connectivity when the host is in test mode. **Host ist schon im Spiel** allows a direct check against the live archive service after the host has switched to gameplay.
+- **Spiel vorbereiten** helps locate the Steam single-player installation. **Kopie und Mods einrichten** backs it up and installs verified mods in a separate copy. Allow twice the game size plus 512 MiB.
+- **Abgleich starten** retrieves missing team saves. **Spiel starten** opens the copy and copies the join command. Check Advanced SDK before Co-op and choose Launch with Mods. Paste the command in the game console. Stop if Steam switches to the original.
+- **Partie beenden** stops sync after you verify the latest save and close the game. Deactivate dmgast in WireGuard. Uninstalling keeps the private data, backups, game copy and WireGuard profile.
 
-Use only one method. The remaining steps apply to the legacy ZIP package.
+</details>
+
+<details>
+<summary>Legacy ZIP procedure without the assistant</summary>
 
 You can test the network before touching your game. Your host must run a private relay and send you a personal ZIP. There is no shared credential or public download for this package.
 
@@ -55,3 +59,5 @@ connect 10.77.42.2:27015
 ```
 
 Check both characters in the same map. After saving, compare the filename next to **Gast gesichert** with the host's confirmation. Copies are in **staende** next to start.cmd. The game does not load them automatically. Quit the game, press Ctrl+C in the sync window and turn the tunnel off. [Report a test](https://github.com/schwabischetechnik/dark-messiah-online/issues/new/choose).
+
+</details>

@@ -1,42 +1,30 @@
-# Dark Messiah Online – Windows-Gastassistent
+# Dark Messiah Online für Windows
 
-**[Windows-Setup herunterladen (x64)](https://github.com/schwabischetechnik/dark-messiah-online/releases/download/v0.3.0-alpha.1/Dark-Messiah-Online-Setup.exe)** · [Prüfsumme und Release-Hinweise](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.1)
+**[Geführtes Setup für Windows x64 herunterladen](https://github.com/schwabischetechnik/dark-messiah-online/releases/download/v0.3.0-alpha.2/Dark-Messiah-Online-Setup.exe)** · [Prüfsumme und Versionshinweise](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.2)
 
-Die Alpha enthält Python. Du brauchst keine Kommandozeile und musst keine Mods von Hand kopieren. Der Netztest geht auch ohne Spiel. Das Setup ist noch nicht digital signiert. Nur aus diesem Repository beziehen, SHA-256 mit der Release-Datei vergleichen und bei Warnungen keine Schutzfunktionen abschalten.
+Speichere die persönliche **Dark-Messiah-Einladung.dmo** deines Mitspielers am besten neben der Setup-Datei. Starte das Setup und klicke zum Schluss auf **Fertigstellen**. Der Assistent führt dich durch die weiteren Schritte. Eine frühere Einladung oder ein vorhandener Zugang funktioniert weiterhin.
 
-## 1. Vor dem Termin
+> Teile die Einladung mit niemandem. Sie enthält deine privaten Schlüssel. Das Setup ist eine unsignierte Testversion. Prüfe bei Bedarf die SHA-256-Prüfsumme und lass die Windows-Schutzfunktionen eingeschaltet.
 
-1. Installiere **Dark-Messiah-Online-Setup.exe** und öffne **Dark Messiah Online** über die Desktop-Verknüpfung.
-2. Klicke **Einladung öffnen** und wähle die vertraulich erhaltene Datei **Dark-Messiah-Einladung.dmo**. Alternativ funktioniert das bisherige Gast-ZIP direkt ohne Entpacken. Die Datei enthält persönliche Schlüssel. Niemals weiterleiten oder hochladen.
-3. Klicke **WireGuard öffnen**. Wenn WireGuard fehlt, öffnet sich die [offizielle Downloadseite](https://www.wireguard.com/install/). Installiere WireGuard für Windows und klicke im Assistenten erneut auf **WireGuard öffnen**.
-4. Der Pfad zum Profil ist jetzt kopiert. In WireGuard **Tunnel aus Datei importieren** wählen, im Dateifeld **Strg+V** und **Enter** drücken. Falls der Tunnel **dmgast** bereits vorhanden ist, überspringe den Import. Noch nicht aktivieren.
+[![Erste Seite im Gastassistenten mit Beispieleinladung](windows/welcome.png)](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.2)
 
-## 2. Gemeinsamer Netztest
+<details>
+<summary>Fragen zur Einrichtung</summary>
 
-Wenn der Host bereit ist, **dmgast** aktivieren und im Assistenten **Netz testen** anklicken. Die Anzeige „Tunnel-IP ✓“ allein bestätigt noch keine Verbindung. Innerhalb des zehnminütigen Testfensters werden UDP 27015, die Sperre von 27016 und eine Testdatei über TCP 27017 geprüft. Warte auf **Netztest bestanden**. Kein Spiel und kein Abgleich während des Tests.
+**Kann ich schon vor dem Termin etwas tun?** Wähle im Assistenten „Spiel vorbereiten“. Du brauchst deine eigene Steam-Installation von Dark Messiah Single Player. Der Assistent kann das Spiel sichern, die Kopie anlegen und die drei Mods darin einrichten. Für den reinen Netztest brauchst du kein Spiel.
 
-## 3. Spiel automatisch vorbereiten
+**Ich habe die alte Alpha installiert.** Schließe zuerst die App. Installiere das neue Setup mit demselben Windows-Konto. Die Daten bleiben getrennt vom Programm gespeichert. Du brauchst keine neue Einladung.
 
-Das kannst du auch schon vor dem Termin erledigen.
+**WireGuard zeigt keine Verbindung.** Aktiviere „dmgast“ erst nach Absprache. Der Host startet den Netztest und du klickst auf „Netz testen“. Läuft schon die Spielpartie, nutze „Host ist schon im Spiel“. Nur der Host startet die Linux-Befehle.
 
-1. Mit deinem eigenen Steam-Konto **Dark Messiah of Might and Magic Single Player** installieren, einmal bis zum Hauptmenü starten und wieder schließen. Vorhandene Spielstände zusätzlich separat sichern.
-2. **Steam prüfen** anklicken. Falls das Spiel fehlt, über **Ordner wählen** den Steam-Spielordner mit mm.exe auswählen.
-3. **Mods einrichten** anklicken und den Download bestätigen. Die App prüft den Platzbedarf, lädt drei festgelegte Versionen von wiltOS über GitHub und prüft die Archive. Sie legt eine Sicherung und eine getrennte Spielkopie an. Halte auf dem Windows-Laufwerk etwa die doppelte Spielgröße plus 512 MiB frei. Warte auf **Sicherung und Spielkopie bereit**. Das Original wird nicht verändert.
+**Wo sind meine Daten?** „Archiv öffnen“ zeigt die Spielstände. Die Deinstallation erhält die privaten Daten in `%LOCALAPPDATA%\DarkMessiahOnlineData` und das separat importierte WireGuard-Profil. Der Spielbeitritt und das gemeinsame Laden bleiben experimentell.
 
-## 4. Spielen und sichern
+</details>
 
-1. Sobald der Host vom Netztest zur Partie gewechselt hat, **Abgleich starten**. Alle fehlenden gemeinsamen Archivversionen werden abgerufen. Der Assistent bleibt offen.
-2. In Steam angemeldet bleiben und **Spiel starten** anklicken. Im Mod-Launcher **Advanced SDK** vor **Co-op** kontrollieren und **Launch with Mods** wählen. Falls Steam zum Original wechselt, abbrechen.
-3. Sobald die Karte beim Host läuft, in der Spielkonsole den kopierten Befehl `connect 10.77.42.2:27015` einfügen. Der Spielbeitritt ist experimentell.
-4. Nach dem Speichern auf **Gast gesichert** warten und den Dateinamen mit dem Host vergleichen. **Archiv öffnen** zeigt die Kopien. Spiel beenden, **Abgleich stoppen**, dann **dmgast** in WireGuard deaktivieren.
+<details>
+<summary>Altes ZIP-Verfahren ohne Assistenten (nur als Alternative)</summary>
 
-**Deinstallation:** Über die Windows-Einstellungen entfernen. Die persönlichen Daten in `%LOCALAPPDATA%\DarkMessiahOnlineData` und das WireGuard-Profil bleiben erhalten. Den Ordner vertraulich behandeln. Vor dem Löschen Spielstände und Sicherung prüfen.
-
----
-
-## Alternative für den manuellen Test ohne Installer
-
-Die folgenden Schritte sind ausschließlich für das alte ZIP-Verfahren gedacht. Bei Nutzung des Assistenten hier aufhören. Niemals beide Varianten gleichzeitig starten.
+Die folgenden Schritte sind ausschließlich für das alte ZIP-Verfahren gedacht. Niemals beide Varianten gleichzeitig starten.
 
 Wir testen gemeinsam die Einzelspielerkampagne. **Für den ersten Netztest reichen die Schritte 1 bis 3 und 6.** Das Spiel und die Mods kannst du unabhängig davon vorbereiten. Ob der Beitritt und das spätere Laden mit beiden Figuren funktionieren, prüfen wir gemeinsam.
 
@@ -114,3 +102,5 @@ connect 10.77.42.2:27015
 
 - [ ] Warte nach unserem Speichern auf **Gast gesichert**. Vergleiche mit mir den Dateinamen. Deine Kopien liegen im Ordner `staende` neben `start.cmd`. Das Laden prüfen wir separat.
 - [ ] Beende das Spiel. Drücke im Fenster der Spielstandsicherung **Strg + C** und deaktiviere **dmgast** in WireGuard.
+
+</details>
