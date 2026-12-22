@@ -10,10 +10,10 @@ for name in sorted(files):
     if (path.parts[0] in ('privat', 'ghidra') or path.is_symlink() or
             path.name.startswith('.env') or path.suffix.lower() in {
                 '.key', '.conf', '.pem', '.p12', '.pfx', '.sav', '.log', '.zip',
-                '.exe', '.dll', '.mdmp', '.dmp', '.vpk', '.vdf'}):
+                '.dmo', '.exe', '.dll', '.mdmp', '.dmp', '.vpk', '.vdf'}):
         failures.append(f'Unexpected file: {name}')
         continue
-    if path.suffix in {'.png', '.webp', '.jpg'}:
+    if path.suffix in {'.png', '.webp', '.jpg', '.ico'}:
         continue
     data = path.read_text(encoding='utf-8')
     if re.search(r'-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----|^\s*PrivateKey\s*=\s*[A-Za-z0-9+/]{43}=', data, re.M):
