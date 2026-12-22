@@ -1,4 +1,42 @@
-# Dark Messiah Online – dein erster Koop-Test unter Windows
+# Dark Messiah Online – Windows-Gastassistent
+
+**[Windows-Setup herunterladen (x64)](https://github.com/schwabischetechnik/dark-messiah-online/releases/download/v0.3.0-alpha.1/Dark-Messiah-Online-Setup.exe)** · [Prüfsumme und Release-Hinweise](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.1)
+
+Die Alpha enthält Python. Du brauchst keine Kommandozeile und musst keine Mods von Hand kopieren. Der Netztest geht auch ohne Spiel. Das Setup ist noch nicht digital signiert. Nur aus diesem Repository beziehen, SHA-256 mit der Release-Datei vergleichen und bei Warnungen keine Schutzfunktionen abschalten.
+
+## 1. Vor dem Termin
+
+1. Installiere **Dark-Messiah-Online-Setup.exe** und öffne **Dark Messiah Online** über die Desktop-Verknüpfung.
+2. Klicke **Einladung öffnen** und wähle die vertraulich erhaltene Datei **Dark-Messiah-Einladung.dmo**. Alternativ funktioniert das bisherige Gast-ZIP direkt ohne Entpacken. Die Datei enthält persönliche Schlüssel. Niemals weiterleiten oder hochladen.
+3. Klicke **WireGuard öffnen**. Wenn WireGuard fehlt, öffnet sich die [offizielle Downloadseite](https://www.wireguard.com/install/). Installiere WireGuard für Windows und klicke im Assistenten erneut auf **WireGuard öffnen**.
+4. Der Pfad zum Profil ist jetzt kopiert. In WireGuard **Tunnel aus Datei importieren** wählen, im Dateifeld **Strg+V** und **Enter** drücken. Falls der Tunnel **dmgast** bereits vorhanden ist, überspringe den Import. Noch nicht aktivieren.
+
+## 2. Gemeinsamer Netztest
+
+Wenn der Host bereit ist, **dmgast** aktivieren und im Assistenten **Netz testen** anklicken. Die Anzeige „Tunnel-IP ✓“ allein bestätigt noch keine Verbindung. Innerhalb des zehnminütigen Testfensters werden UDP 27015, die Sperre von 27016 und eine Testdatei über TCP 27017 geprüft. Warte auf **Netztest bestanden**. Kein Spiel und kein Abgleich während des Tests.
+
+## 3. Spiel automatisch vorbereiten
+
+Das kannst du auch schon vor dem Termin erledigen.
+
+1. Mit deinem eigenen Steam-Konto **Dark Messiah of Might and Magic Single Player** installieren, einmal bis zum Hauptmenü starten und wieder schließen. Vorhandene Spielstände zusätzlich separat sichern.
+2. **Steam prüfen** anklicken. Falls das Spiel fehlt, über **Ordner wählen** den Steam-Spielordner mit mm.exe auswählen.
+3. **Mods einrichten** anklicken und den Download bestätigen. Die App prüft den Platzbedarf, lädt drei festgelegte Versionen von wiltOS über GitHub und prüft die Archive. Sie legt eine Sicherung und eine getrennte Spielkopie an. Halte auf dem Windows-Laufwerk etwa die doppelte Spielgröße plus 512 MiB frei. Warte auf **Sicherung und Spielkopie bereit**. Das Original wird nicht verändert.
+
+## 4. Spielen und sichern
+
+1. Sobald der Host vom Netztest zur Partie gewechselt hat, **Abgleich starten**. Alle fehlenden gemeinsamen Archivversionen werden abgerufen. Der Assistent bleibt offen.
+2. In Steam angemeldet bleiben und **Spiel starten** anklicken. Im Mod-Launcher **Advanced SDK** vor **Co-op** kontrollieren und **Launch with Mods** wählen. Falls Steam zum Original wechselt, abbrechen.
+3. Sobald die Karte beim Host läuft, in der Spielkonsole den kopierten Befehl `connect 10.77.42.2:27015` einfügen. Der Spielbeitritt ist experimentell.
+4. Nach dem Speichern auf **Gast gesichert** warten und den Dateinamen mit dem Host vergleichen. **Archiv öffnen** zeigt die Kopien. Spiel beenden, **Abgleich stoppen**, dann **dmgast** in WireGuard deaktivieren.
+
+**Deinstallation:** Über die Windows-Einstellungen entfernen. Die persönlichen Daten in `%LOCALAPPDATA%\DarkMessiahOnlineData` und das WireGuard-Profil bleiben erhalten. Den Ordner vertraulich behandeln. Vor dem Löschen Spielstände und Sicherung prüfen.
+
+---
+
+## Alternative für den manuellen Test ohne Installer
+
+Die folgenden Schritte sind ausschließlich für das alte ZIP-Verfahren gedacht. Bei Nutzung des Assistenten hier aufhören. Niemals beide Varianten gleichzeitig starten.
 
 Wir testen gemeinsam die Einzelspielerkampagne. **Für den ersten Netztest reichen die Schritte 1 bis 3 und 6.** Das Spiel und die Mods kannst du unabhängig davon vorbereiten. Ob der Beitritt und das spätere Laden mit beiden Figuren funktionieren, prüfen wir gemeinsam.
 

@@ -9,13 +9,13 @@
 
 Heute zu zweit losspielen und morgen mit beiden Figuren samt Ausrüstung weitermachen. Das ist unser Ziel für *Dark Messiah of Might and Magic*. Die [wiltOS-Mods](CREDITS.md) ermöglichen Koop. Wir entwickeln den Linux-Launcher, die private Netzwerkverbindung und die Sicherung gemeinsamer Spielstände.
 
-> **Experimenteller Stand.** Eine echte Zweierpartie und die Wiederaufnahme sind noch offen. Es gibt keinen fertigen Installer, öffentlichen Spielserver oder eigenen Windows-Launcher. Vor Tests Spiel und Spielstände sichern.
+> **Experimenteller Stand.** Eine echte Zweierpartie und die Wiederaufnahme sind noch offen. Der [Gastassistent für Windows](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.1) ist als Alpha verfügbar. Es gibt keinen öffentlichen Spielserver. Vor Tests Spiel und Spielstände sichern.
 
 ## Welchen Einstieg brauchst du?
 
 | Rolle | So geht es los |
 | --- | --- |
-| Gast unter Windows | [Checkliste abarbeiten](WINDOWS-GAST.md). Das persönliche ZIP kommt vertraulich vom Host. |
+| Gast unter Windows | [Checkliste abarbeiten](WINDOWS-GAST.md). Die persönliche Einladung kommt vertraulich vom Host. |
 | Host unter Linux | [Launcher und Voraussetzungen](LAUNCHER.md) prüfen. Beide Spieler brauchen ein eigenes Spiel und passende Mods. Für den Internettest [isolierten Steam-Start](STEAM-TEST.md) nutzen. |
 | Serverbetreiber | [Privates Relay einrichten](server/README.md), [Zertifikate erstellen](DUO-SYNC.md) und erst den [Netztest](server/README.md#aktive-vm-und-echter-relaytest) durchführen. |
 | Tester | [Spielprobe im LAN](DUO-TEST.md) oder [automatisierte Tests ohne Spiel](CONTRIBUTING.md) ausprobieren. |

@@ -1,6 +1,23 @@
-# Windows guest checklist
+# Windows guest assistant
 
-[Deutsch](WINDOWS-GAST.md) · [Host instructions](QUICKSTART.md)
+[Deutsch](WINDOWS-GAST.md) · [Host instructions](QUICKSTART.md) · [Build and data paths](windows/README.md)
+
+**[Download the Windows x64 alpha](https://github.com/schwabischetechnik/dark-messiah-online/releases/download/v0.3.0-alpha.1/Dark-Messiah-Online-Setup.exe)** · [SHA-256 and release notes](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.1)
+
+The installer is unsigned. Verify its SHA-256 and keep Windows protection enabled. The German assistant includes Python. You can run the network check without Steam.
+
+1. Install the app and open **Dark Messiah Online**. Use **Einladung öffnen** to select your personal .dmo invitation or the unextracted guest ZIP. Both contain private keys. Obtain yours directly from your host and never share it.
+2. Select **WireGuard öffnen**. If prompted, install WireGuard from the official website, then click again. Use **Import tunnel from file** and paste the copied profile path. Skip import if dmgast already exists.
+3. When the host starts the network test, activate dmgast and click **Netz testen**. Wait for **Netztest bestanden**. Do not start the archive watcher during this test.
+4. Run your own single-player game once in Steam and close it. Back up your saves. Select **Steam prüfen** or **Ordner wählen**. Click **Mods einrichten** to fetch and verify pinned upstream archives. Allow twice the installed game size plus 512 MiB on the Windows drive for the backup and separate modded copy.
+5. After switching to a live session, select **Abgleich starten** to fetch missing team archives. Keep Steam signed in. Click **Spiel starten**, check Advanced SDK before Co-op, choose **Launch with Mods** and paste `connect 10.77.42.2:27015` in the game console. Stop if Steam switches to the original. Joining and resuming remain experimental.
+6. Confirm the saved filename with the host. Exit the game, choose **Abgleich stoppen** and deactivate dmgast. Uninstalling the app retains private data, backups, the game copy and the WireGuard profile.
+
+---
+
+## Manual alternative without the installer
+
+Use only one method. The remaining steps apply to the legacy ZIP package.
 
 You can test the network before touching your game. Your host must run a private relay and send you a personal ZIP. There is no shared credential or public download for this package.
 

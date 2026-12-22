@@ -1,6 +1,6 @@
 # Windows guest alpha
 
-The guest app uses Tk, the existing Python guest protocol, PyInstaller in directory mode and Inno Setup. It installs per user. No game, credentials or mods are embedded. The signed status of other tools does not imply this experimental installer is signed.
+The guest app uses Tk, the existing Python guest protocol, PyInstaller in directory mode and Inno Setup. It installs per user. No game, credentials or mods are embedded. The installer is unsigned.
 
 ## Host preparation
 

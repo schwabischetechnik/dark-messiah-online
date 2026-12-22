@@ -4,7 +4,7 @@
 
 ## FAQ
 
-**Can I download the game here?** No. Bring your own game and [mods](CREDITS.md). This is a source project for testers. The Windows ZIP is generated privately for each pair.
+**Can I download the game here?** No. Bring your own game and [mods](CREDITS.md). This is a source project for testers. The [Windows assistant alpha](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.1) needs a personal invitation from the host.
 
 **Do I need a server?** A trusted LAN can use direct game connections. The Internet experiment and automated save exchange use a private WireGuard relay. The relay operator can see game traffic. Never expose the game and archive ports to the Internet.
 

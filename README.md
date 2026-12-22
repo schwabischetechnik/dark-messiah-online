@@ -11,13 +11,13 @@
 
 Two players, one campaign. Can both players pick up tomorrow with their own equipment, abilities and progress? We're building a Linux launcher, a private relay and a shared save archive to test that idea in *Dark Messiah of Might and Magic*. The existing [wiltOS mods](CREDITS.md) provide the co-op gameplay.
 
-> **Can we play yet?** No complete two-player session has been verified. This is an experimental source build. There is no packaged release, hosted game service or native Windows launcher. Back up your game and saves before testing.
+> **Can we play yet?** No complete two-player session has been verified. This is an experimental source build. Try the [Windows guest installer alpha](https://github.com/schwabischetechnik/dark-messiah-online/releases/tag/v0.3.0-alpha.1) for the network test. There is no hosted game service. Back up your game and saves before testing.
 
 ## Choose a starting point
 
 | Your role | First step |
 | --- | --- |
-| Windows guest | [Follow the checklist](WINDOWS.md) or [read it in German](WINDOWS-GAST.md). Get a personal guest ZIP directly from your host. |
+| Windows guest | [Follow the checklist](WINDOWS.md) or [read it in German](WINDOWS-GAST.md). Get a personal invitation directly from your host. |
 | Linux host | [Prepare the test copy](QUICKSTART.md). Each player needs their own game and matching mods. |
 | Relay operator | [Set up a private relay](QUICKSTART.md#relay) or use the [offline network lab](server/README.md). |
 | Developer | [Run the tests without Steam](CONTRIBUTING.md) or [pick a task](https://github.com/schwabischetechnik/dark-messiah-online/issues). |
@@ -41,7 +41,7 @@ The German interface runs in GTK and WebKitGTK. These captures use the implement
 | Linux host | Launcher navigation, isolated library, Steam sign-in screen | Load a map with both mods via Steam |
 | Relay | Two isolated Linux clients, real IPv6 and IPv4 endpoints, UDP echo and filtered control port | Connect a Windows PC from a separate network |
 | Save archive | Synthetic two-slot save transferred byte for byte with mutual TLS | Capture a live save and restore both players |
-| Windows guest | Guest scripts and an automated filesystem check | Live tunnel, game join and resume |
+| Windows guest | Installer, UI start, synthetic TLS transfer and mod copy on Windows Server 2022 | Live tunnel, game join and resume |
 
 ## How a session works
 

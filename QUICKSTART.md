@@ -39,14 +39,14 @@ Use one trusted Linux server per pair. The server sees game traffic. Save transf
 mkdir -p -m 700 privat
 python3 -B server/profile_erstellen.py 2001:db8:1::1 privat/zugang --gast-server 192.0.2.5
 python3 -B werkzeuge/duosync.py einrichten
-python3 -B server/gastpaket.py
+python3 -B windows/invitation.py
 ```
 
 Generate each pair once. Do not overwrite or reuse another team's profiles.
 
 1. Transfer only the **server** files `privat/zugang/dmduo.conf` and the repository file `server/dmduo.nft` securely to the server's /etc/wireguard directory. Keep the profile readable by root only. Check the [filter](server/dmduo.nft) and the existing firewall before enabling IPv4 forwarding. Retain your administrative access and restrict forwarding to the intended peers. The project filter covers the tunnel only.
 2. Allow the WireGuard UDP listener (default 51820) on the external server firewall. If using NAT, match the external port to the profiles. Keep game UDP 27015 and archive TCP 27017 internal to the tunnel. Start the default profile with `sudo systemctl enable --now wg-quick@dmduo` on the relay. The alternative wg0 layout has [different paths](server/README.md#aktive-vm-und-echter-relaytest).
-3. Keep dmhost.conf on the host. Send only `privat/Dark-Messiah-Gast.zip` to the intended guest over a confidential channel. The ZIP itself is unencrypted.
+3. Keep dmhost.conf on the host. Send only `privat/Dark-Messiah-Einladung.dmo` to the intended guest over a confidential channel. The invitation itself is unencrypted. The legacy ZIP created with `python3 -B server/gastpaket.py` is also accepted.
 4. Run `python3 -B server/relaytest.py mit-gast` on Linux. Have the guest follow the [connection test](WINDOWS.md#connection-test) within ten minutes. Wait for completion before switching to gameplay. Local two-client probes use the same credentials and must never overlap a live guest.
 5. To retire the default relay, run `sudo systemctl disable --now wg-quick@dmduo` on the server. Review any dedicated forwarding and firewall changes. Remove only rules you created for this service.
 
